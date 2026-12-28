@@ -1,0 +1,118 @@
+
+<div class="emp-wrapper">
+
+  <!-- Header -->
+  <div class="emp-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <i class="bi bi-briefcase-fill"></i>
+      </div>
+      <div>
+        <h2>Designation Management</h2>
+        <p>Manage your company job titles and departments</p>
+      </div>
+    </div>
+
+    <button class="btn-add" (click)="addDesignation()">
+      <i class="bi bi-plus-lg"></i>
+      Add Designation
+    </button>
+  </div>
+
+  <!-- Search -->
+  <div class="search-section">
+    <div class="search-box">
+      <i class="bi bi-search"></i>
+      <input
+        type="text"
+        placeholder="Search designation or department..."
+        [(ngModel)]="searchTerm"/>
+    </div>
+
+    <span class="count-badge">
+      {{ designations.length }} Designations
+    </span>
+  </div>
+
+  <!-- Table -->
+  <div class="emp-card">
+
+    @if (loading) {
+      <div class="empty-state">
+        <i class="bi bi-arrow-repeat"></i>
+        <p>Loading designations...</p>
+      </div>
+    }
+    @else if (designations.length === 0) {
+      <div class="empty-state">
+        <i class="bi bi-briefcase"></i>
+        <h4>No Designations Found</h4>
+        <p>Add your first designation to get started.</p>
+      </div>
+    }
+    @else {
+      <div class="table-responsive">
+        <table class="emp-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Designation</th>
+              <th>Department</th>
+              <th>Designation ID</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (item of designations; track item.designationId; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+
+                <td>
+                  <div class="employee-info">
+                    <div class="avatar">
+                      {{ item.designationName?.charAt(0)?.toUpperCase() }}
+                    </div>
+                    <span class="designation-name">
+                      {{ item.designationName }}
+                    </span>
+                  </div>
+                </td>
+
+                <td>
+                  <span class="dept-badge">
+                    <i class="bi bi-diagram-3"></i>
+                    {{ item.department?.departmentName || 'N/A' }}
+                  </span>
+                </td>
+
+                <td>
+                  <span class="id-text">#{{ item.designationId }}</span>
+                </td>
+
+                <td>
+                  <div class="action-buttons">
+                    <button
+                      class="action-btn action-edit"
+                      title="Edit"
+                      (click)="editDesignation(item)">
+                      <i class="bi bi-pencil-square"></i>
+                    </button>
+
+                    <button
+                      class="action-btn action-delete"
+                      title="Delete"
+                      (click)="deleteDesignation(item.designationId)">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+  </div>
+</div>

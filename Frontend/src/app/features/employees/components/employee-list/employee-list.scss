@@ -1,0 +1,444 @@
+// ============================================================
+//  EMPLOYEE MANAGEMENT — MODERN GRADIENT STYLES
+// ============================================================
+
+// ── Wrapper & Background ────────────────────────────────────
+.emp-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf7 50%, #eef1f8 100%);
+  position: relative;
+  overflow-x: hidden;
+
+  // Soft glowing blob effect
+  &::before {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatBlob 12s ease-in-out infinite;
+  }
+
+  &::after {
+    content: '';
+    position: fixed;
+    bottom: -200px;
+    left: -200px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(240, 147, 251, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatBlob 15s ease-in-out infinite reverse;
+  }
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(30px, 20px) scale(1.05); }
+}
+
+// ── Header ──────────────────────────────────────────────────
+.header-section {
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.header-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+  animation: pulseIcon 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseIcon {
+  0%, 100% { box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35); }
+  50%      { box-shadow: 0 8px 30px rgba(102, 126, 234, 0.55); }
+}
+
+.header-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.3px;
+}
+
+.header-subtitle {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+// ── Add Button ──────────────────────────────────────────────
+.btn-add {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 0.7rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.55);
+    color: #fff;
+
+    &::before { opacity: 1; }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  i, span { position: relative; z-index: 1; }
+}
+
+// ── Search Box ──────────────────────────────────────────────
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    z-index: 2;
+    pointer-events: none;
+    transition: color 0.3s ease;
+  }
+
+  .form-control {
+    padding: 0.7rem 1rem 0.7rem 2.8rem;
+    border-radius: 14px;
+    border: 2px solid transparent;
+    background: #fff;
+    font-size: 0.9rem;
+    color: #334155;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+
+    &::placeholder { color: #cbd5e1; }
+
+    &:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+      outline: none;
+
+      ~ .search-icon { color: #667eea; }
+    }
+  }
+
+  &:focus-within .search-icon { color: #667eea; }
+}
+
+// ── Filter Select ───────────────────────────────────────────
+.filter-select {
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: #fff;
+  font-size: 0.9rem;
+  color: #334155;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+    outline: none;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  }
+}
+
+// ── Count Badge ─────────────────────────────────────────────
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8edff 100%);
+  color: #667eea;
+  padding: 0.45rem 1rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  animation: slideDown 0.6s ease-out;
+}
+
+// ── Employee Card ───────────────────────────────────────────
+.emp-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  animation: fadeUp 0.6s ease-out;
+  border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Table ───────────────────────────────────────────────────
+.emp-table {
+  thead th {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #64748b;
+    padding: 1rem 0.75rem;
+    border: none;
+    white-space: nowrap;
+  }
+
+  tbody .emp-row {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #f1f5f9;
+
+    &:last-child { border-bottom: none; }
+
+    &:hover {
+      background: linear-gradient(90deg, rgba(102, 126, 234, 0.04) 0%, rgba(118, 75, 162, 0.04) 100%);
+
+      .avatar {
+        transform: scale(1.1);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      .action-btn { opacity: 1; }
+    }
+
+    td {
+      padding: 1rem 0.75rem;
+      vertical-align: middle;
+      border: none;
+    }
+  }
+}
+
+// ── Avatar ──────────────────────────────────────────────────
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-blue   { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+.avatar-green  { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.avatar-purple { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+.avatar-orange { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+.avatar-teal   { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+
+// ── Employee Info ───────────────────────────────────────────
+.emp-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.emp-id {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.emp-email {
+  font-size: 0.88rem;
+  color: #475569;
+  transition: color 0.2s ease;
+
+  &:hover { color: #667eea; }
+}
+
+.emp-role {
+  font-size: 0.88rem;
+  color: #475569;
+}
+
+// ── Department Badges ───────────────────────────────────────
+.dept-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: all 0.2s ease;
+}
+
+.dept-eng    { background: #eef2ff; color: #4f46e5; }
+.dept-design { background: #fdf2f8; color: #db2777; }
+.dept-mkt    { background: #fff7ed; color: #ea580c; }
+.dept-hr     { background: #f0fdf4; color: #16a34a; }
+.dept-fin    { background: #f0f9ff; color: #0284c7; }
+
+// ── Status Pills ────────────────────────────────────────────
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulseDot 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(0.85); }
+}
+
+.status-active {
+  background: #dcfce7;
+  color: #15803d;
+  .dot { background: #22c55e; }
+}
+
+.status-leave {
+  background: #fef9c3;
+  color: #a16207;
+  .dot { background: #eab308; }
+}
+
+.status-inactive {
+  background: #fee2e2;
+  color: #b91c1c;
+  .dot { background: #ef4444; }
+}
+
+// ── Action Buttons ──────────────────────────────────────────
+.action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.7;
+  margin-left: 6px;
+
+  &:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.action-edit {
+  background: #eef2ff;
+  color: #4f46e5;
+
+  &:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  }
+}
+
+.action-delete {
+  background: #fee2e2;
+  color: #b91c1c;
+
+  &:hover {
+    background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(245, 87, 108, 0.4);
+  }
+}
+
+// ── Responsive ──────────────────────────────────────────────
+@media (max-width: 768px) {
+  .header-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+  }
+
+  .header-title { font-size: 1.25rem; }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 0.78rem;
+    border-radius: 12px;
+  }
+
+  .emp-table thead th {
+    font-size: 0.68rem;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .emp-table tbody .emp-row td {
+    padding: 0.85rem 0.5rem;
+  }
+
+  .btn-add {
+    padding: 0.55rem 1rem;
+    font-size: 0.82rem;
+  }
+}

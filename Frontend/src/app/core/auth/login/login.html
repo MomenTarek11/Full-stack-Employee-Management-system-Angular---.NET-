@@ -1,0 +1,91 @@
+<!-- login.component.html -->
+<div class="login-wrapper">
+  <!-- Animated background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="container-fluid h-100">
+    <div class="row h-100 align-items-center justify-content-center g-0">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">
+
+        <!-- Login Card -->
+        <div class="login-card">
+
+          <!-- Logo / Icon -->
+          <div class="login-logo">
+            <i class="bi bi-shield-lock-fill"></i>
+          </div>
+
+          <!-- Title -->
+          <h3 class="login-title">Welcome Back</h3>
+          <p class="login-subtitle">Sign in to continue to your account</p>
+
+          <!-- Form -->
+          <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+            <!-- Email -->
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <div class="input-wrap">
+                <i class="bi bi-envelope-fill input-icon"></i>
+                <input
+                  type="email"
+                  formControlName="email"
+                  class="form-control"
+                  placeholder="you@example.com"
+                />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <div class="input-wrap">
+                <i class="bi bi-lock-fill input-icon"></i>
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  formControlName="password"
+                />
+              </div>
+            </div>
+
+         
+
+            <button type="submit" class="btn-login">
+              <span>Sign In</span>
+              <i class="bi bi-arrow-right"></i>
+            </button>
+
+          </form>
+
+          <!-- Divider -->
+          <div class="divider">
+            <span>or continue with</span>
+          </div>
+
+          <!-- Social Buttons -->
+          <div class="social-row">
+            <button class="social-btn">
+              <i class="bi bi-google"></i>
+            </button>
+            <button class="social-btn">
+              <i class="bi bi-github"></i>
+            </button>
+            <button class="social-btn">
+              <i class="bi bi-linkedin"></i>
+            </button>
+          </div>
+
+          <!-- Footer -->
+          <p class="signup-text">
+            Don't have an account? <a href="#">Sign up</a>
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

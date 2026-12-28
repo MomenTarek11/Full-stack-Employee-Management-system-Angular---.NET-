@@ -12,5 +12,7 @@ namespace Employee.api.Model
         [Required,MaxLength(50)]
         public string? departmentName { get; set; }
         public bool isActive { get; set; }
+        //public ICollection<Employee>? employees { get; set; }
+        //   = new List<Employee>();
     }
 }

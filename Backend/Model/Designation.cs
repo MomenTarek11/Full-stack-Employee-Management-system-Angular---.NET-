@@ -8,9 +8,14 @@ namespace Employee.api.Model
     {
         [Key]
         public int designationId { get; set; }
+
         [Required]
         public int depratmentId { get; set; }
-        [Required,MaxLength(100)]
+
+        [ForeignKey(nameof(depratmentId))]
+        public Departement? Department { get; set; }
+
+        [Required, MaxLength(100)]
         public string designationName { get; set; } = string.Empty;
     }
 }

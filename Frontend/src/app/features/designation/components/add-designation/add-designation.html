@@ -1,0 +1,88 @@
+
+<div class="dialog-wrapper">
+
+  <div class="dialog-header">
+    <div>
+      <h2>Add Designation</h2>
+      <p>Create a new job title for your company</p>
+    </div>
+
+    <button type="button" class="btn-close-custom" (click)="close()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <form [formGroup]="designationForm" (ngSubmit)="submit()">
+
+    <div class="form-body">
+
+      <!-- Designation Name -->
+      <div class="form-group">
+        <label>Designation Name <span>*</span></label>
+
+        <input
+          type="text"
+          formControlName="designationName"
+          placeholder="e.g. Software Engineer"
+        />
+
+        @if (f['designationName'].touched && f['designationName'].invalid) {
+          <small class="error-text">
+            @if (f['designationName'].errors?.['required']) {
+              Designation name is required.
+            } @else if (f['designationName'].errors?.['minlength']) {
+              Minimum 2 characters required.
+            } @else if (f['designationName'].errors?.['maxlength']) {
+              Maximum 100 characters allowed.
+            }
+          </small>
+        }
+      </div>
+
+      <!-- Department -->
+      <div class="form-group">
+        <label>Department <span>*</span></label>
+
+        <select formControlName="depratmentId">
+          <option [ngValue]="null" disabled>
+            Select Department
+          </option>
+
+          @for (dept of departments; track dept.departmentId) {
+            <option [ngValue]="dept.departmentId">
+              {{ dept.departmentName }}
+            </option>
+          }
+        </select>
+
+        @if (f['depratmentId'].touched && f['depratmentId'].invalid) {
+          <small class="error-text">
+            Please select a department.
+          </small>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <div class="error-alert">
+          {{ errorMessage }}
+        </div>
+      }
+
+    </div>
+
+    <div class="dialog-footer">
+      <button type="button" class="btn-cancel" (click)="close()">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="btn-submit"
+        [disabled]="designationForm.invalid">
+        <i class="bi bi-plus-lg"></i>
+        Add Designation
+      </button>
+    </div>
+
+  </form>
+</div>

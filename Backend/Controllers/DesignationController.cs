@@ -20,7 +20,10 @@ namespace Employee.api.Controllers
         [HttpGet("GetAllDesignations")]
         public IActionResult GetAllDesignation()
         {
-            var items = _context.Designations.ToList();
+            var items = _context.Designations
+      //.Include(d => d.Department)
+      .ToList();
+
             return Ok(items);
         }
         [HttpGet("GetDesignationbyid/{id}")]

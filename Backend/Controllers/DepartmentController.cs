@@ -22,14 +22,23 @@ namespace Employee.api.Controllers
             return Ok(departments);
         }
         [HttpPost("AddNewDepartment")]
-        public  IActionResult AddNewDepartment(Departement Item)
+        public  IActionResult AddNewDepartment(AddDepartmentDTO Item)
         {
-           _context.Departements.Add(Item);
+            var department = new Departement
+            {
+                departmentName = Item.departmentName,
+                isActive=Item.isActive,
+            };
+           _context.Departements.Add(department);
             _context.SaveChanges();
-            return Ok();
+            return Ok(new
+            {
+                message="Departement added succesfully",
+                data = department
+            });
         }
         [HttpPut("UpdateDepartment/{id}")]
-        public IActionResult UpdateDepartment(int id ,DepartmentDTO item)
+        public IActionResult UpdateDepartment(int id , AddDepartmentDTO item)
         {
             var ExistedItem= _context.Departements.FirstOrDefault(x=>x.departmentId==id);
             if (ExistedItem is null)

@@ -1,0 +1,126 @@
+<div class="dashboard-wrapper d-flex flex-column min-vh-100">
+  <!-- Top Navbar -->
+  <nav
+    class="navbar navbar-expand-lg navbar-dark bg-dark px-3 sticky-top shadow-sm">
+    <div class="container-fluid p-0">
+      <div class="d-flex align-items-center gap-2">
+        <!-- Mobile Sidebar Toggle -->
+        <button
+          class="btn btn-outline-light d-lg-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarOffcanvas"
+          aria-controls="sidebarOffcanvas">
+          &#9776;
+        </button>
+        <a class="navbar-brand fw-semibold mb-0" href="#">HR Dashboard</a>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-light small d-none sm-block">Welcome back</span>
+        <button class="btn btn-sm btn-outline-light"
+          type="button">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Body (Sidebar + Content) -->
+  <div class="d-flex flex-grow-1">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar bg-white border-end d-none d-lg-flex flex-column p-3">
+      <ul class="nav nav-pills flex-column gap-1">
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link d-flex align-items-center gap-2"
+            [routerLink]="'employees'"
+            routerLinkActive="active"
+            [class.active]="activeSection === 'employees'"
+            (click)="selectSection('employees', $event)">
+            Employees
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link d-flex align-items-center gap-2"
+            [routerLink]="'department'"
+            routerLinkActive="active"
+            [class.active]="activeSection === 'departments'"
+            (click)="selectSection('departments', $event)">
+            Departments
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link d-flex align-items-center gap-2"
+            [routerLink]="'designations'"
+            routerLinkActive="active"
+            (click)="selectSection('designations', $event)">
+            Designations
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div
+      class="offcanvas offcanvas-start"
+      tabindex="-1"
+      id="sidebarOffcanvas"
+      aria-labelledby="sidebarOffcanvasLabel">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="sidebarOffcanvasLabel">HR Dashboard</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body p-3">
+        <ul class="nav nav-pills flex-column gap-1">
+          <li class="nav-item">
+            <a
+              href="#"
+              class="nav-link"
+              data-bs-dismiss="offcanvas"
+              [class.active]="activeSection === 'employees'"
+              (click)="selectSection('employees', $event)">
+              Employees
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="#"
+              class="nav-link"
+              data-bs-dismiss="offcanvas"
+              [class.active]="activeSection === 'departments'"
+              (click)="selectSection('departments', $event)">
+              Departments
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="#"
+              class="nav-link"
+              data-bs-dismiss="offcanvas"
+              [class.active]="activeSection === 'designations'"
+              (click)="selectSection('designations', $event)">
+              Designations
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow-1 bg-light p-4">
+      <div class="container-fluid">
+
+        <router-outlet></router-outlet>
+
+      </div>
+    </main>
+  </div>
+</div>

@@ -1,6 +1,8 @@
 ﻿using Employee.api.DTOs;
 using Employee.api.Model;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 using EmployeeModel = Employee.api.Model.Employee;
 namespace Employee.api.Controllers
 {
@@ -16,27 +18,54 @@ namespace Employee.api.Controllers
         }
         // 1. GET ALL EMPLOYEES
         [HttpGet("GetAllEmployees")]
-        public IActionResult GetAllEmployees(int PageNumber,int PageSize)
+        public IActionResult GetAllEmployees(int PageNumber = 1, int PageSize = 10)
         {
             try
             {
-                if (PageNumber<1|| PageSize<1|| PageSize>100)
-                {
-                    return BadRequest("The page size and page number must be between 1 and 100");
-                }
-                var query = _context.Employees.AsQueryable();
-                var employees = query.Skip((PageNumber - 1) * PageSize)
-                    .Take(PageSize)
-                    .ToList();
+                if (PageNumber < 1 || PageSize < 1 || PageSize > 100)
+                    return BadRequest("Invalid page number or page size.");
+
+                var query = _context.Employees.AsNoTracking();
+
                 var totalRecords = query.Count();
+
+                var employees = query
+                    .OrderBy(x => x.employeeId)
+                    .Skip((PageNumber - 1) * PageSize)
+                    .Take(PageSize)
+                    .Select(x => new EmployeeDTO
+                    {
+                        id = x.employeeId,
+                        name = x.name,
+                        contactNo = x.contactNo,
+                        email = x.email,
+                        city = x.city,
+                        state = x.state,
+                        pincode = x.pincode,
+                        altContactNo = x.altContactNo,
+                        address = x.address,
+                        role = x.role,
+                        Designation = x.designation == null ? null : new DesignationDTO
+                        {
+                            designationId = x.designation.designationId,
+                            depratmentId = x.designation.depratmentId,
+                            designationName = x.designation.designationName
+                        },
+                        department = x.department == null ? null : new DepartmentDTO
+                        {
+                            departmentId = x.department.departmentId,
+                            departmentName = x.department.departmentName
+                        }
+                    })
+                    .ToList();
 
                 return Ok(new
                 {
-                    pageNo=PageNumber,
-                    pageSize=PageSize,
-                    total=totalRecords,
-                    data=employees,
-                    totalPages=(int) Math.Ceiling((decimal) totalRecords / PageSize)
+                    pageNo = PageNumber,
+                    pageSize = PageSize,
+                    total = totalRecords,
+                    data = employees,
+                    totalPages = (int)Math.Ceiling((double)totalRecords / PageSize)
                 });
             }
             catch (Exception ex)
@@ -46,7 +75,7 @@ namespace Employee.api.Controllers
         }
 
         [HttpPost("AddNewEmployee")]
-        public IActionResult AddNewEmployee(EmployeeDTO item)
+        public IActionResult AddNewEmployee(AddEmployeeDTO item)
         {
             try
             {
@@ -57,17 +86,21 @@ namespace Employee.api.Controllers
 
                 var newEmployee = new EmployeeModel
                 {
+                    
                     name = item.name,
                     contactNo = item.contactNo,
                     email = item.email,
                     city = item.city,
                     state = item.state,
                     pincode = item.pincode,
-                    altContactNo = item.altContactNo,
                     address = item.address,
                     designationId = item.designationId,
                     createdDate = DateTime.Now,
-                    modifiedDate = DateTime.Now
+                    modifiedDate = DateTime.Now,
+                    role=item.role,
+                    departmentId=item.departmentId,
+                    password=item.password
+
                 };
 
                 if (_context.Employees.Any(x=>x.email==item.email ))
@@ -78,7 +111,7 @@ namespace Employee.api.Controllers
                 _context.Employees.Add(newEmployee);
                 _context.SaveChanges();
 
-                return Ok("Employee Added Successfully");
+                return Ok(new {message="Employee Added Succefully"});
             }
             catch (Exception ex)
             {
@@ -88,7 +121,7 @@ namespace Employee.api.Controllers
 
         // 3. UPDATE EMPLOYEE
         [HttpPut("UpdateEmployee/{id}")]
-        public IActionResult UpdateEmployee(int id, EmployeeDTO item)
+        public IActionResult UpdateEmployee(int id, AddEmployeeDTO item)
         {
             try
             {
@@ -111,14 +144,13 @@ namespace Employee.api.Controllers
                 existedItem.city = item.city;
                 existedItem.state = item.state;
                 existedItem.pincode = item.pincode;
-                existedItem.altContactNo = item.altContactNo;
                 existedItem.address = item.address;
                 existedItem.designationId = item.designationId;
                 existedItem.modifiedDate = DateTime.Now;
 
                 _context.SaveChanges();
 
-                return Ok("Employee Updated Successfully");
+                return Ok(new {message="Employee updated successfully"});
             }
             catch (Exception ex)
             {
@@ -158,7 +190,7 @@ namespace Employee.api.Controllers
                 }
                 _context.Employees.Remove(selectedEmployee);
                 _context.SaveChanges();
-                return Ok("Employee Deleted Successfully");
+                return Ok(new { message = "Deleted successfully"});
             }
             catch (Exception ex)
             {
